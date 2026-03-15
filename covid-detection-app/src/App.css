@@ -1,0 +1,802 @@
+/* ============================================
+   COVID-19 Detection System — App.css
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600&display=swap');
+
+/* ---------- Keyframes ---------- */
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 8px 32px rgba(255, 65, 108, 0.4); }
+  50%       { box-shadow: 0 8px 48px rgba(255, 65, 108, 0.8); }
+}
+
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 8px 32px rgba(17, 153, 142, 0.4); }
+  50%       { box-shadow: 0 8px 48px rgba(17, 153, 142, 0.8); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #080c18;
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+/* ---------- App Wrapper ---------- */
+.app {
+  min-height: 100vh;
+  background: #080c18;
+}
+
+/* ---------- Page: Home ---------- */
+.home-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: radial-gradient(ellipse at top, #0d1f3c 0%, #080c18 60%);
+  animation: fadeIn 0.6s ease;
+}
+
+.home-icon {
+  font-size: 72px;
+  margin-bottom:20px;
+  margin-top: -10rem;
+  filter: drop-shadow(0 0 20px rgba(0,201,255,0.5));
+}
+.greet{
+
+  height: fit-content;
+  width: fit-content;
+  font-family: 'Rajdhani', sans-serif;
+  text-align: center;
+  font-size: clamp(10px, 6vw, 30px);
+  padding: 10px 20px;
+  margin: 20px;
+  background: linear-gradient(90deg, #00c8ff84, #a1ffabc5, #00C9FF);
+    background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 4s linear infinite;
+
+  border-radius: 20px;
+  border: 1px solid rgba(70, 177, 185, 0.551);
+
+
+}
+
+.home-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: clamp(100px, 6vw, 56px);
+  font-weight: 700;
+  background: linear-gradient(90deg, #00C9FF, #92FE9D, #00C9FF);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 4s linear infinite;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.home-subtitle {
+  color: #64748b;
+  font-size: 16px;
+  text-align: center;
+  max-width: 480px;
+  line-height: 1.6;
+  margin-bottom: 48px;
+}
+
+.home-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn-primary {
+  padding: 14px 36px;
+  background: linear-gradient(135deg, #00C9FF, #0077ff);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s;
+  box-shadow: 0 4px 20px rgba(0,201,255,0.35);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(0,201,255,0.5);
+}
+
+.btn-secondary {
+  padding: 14px 36px;
+  background: transparent;
+  color: #94a3b8;
+  border: 1px solid #1e293b;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.btn-secondary:hover {
+  border-color: #00C9FF;
+  color: #00C9FF;
+  transform: translateY(-2px);
+}
+
+/* ---------- Page: Symptom Form ---------- */
+.form-page {
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: radial-gradient(ellipse at top left, #0d1f3c 0%, #080c18 60%);
+  animation: fadeInUp 0.5s ease;
+}
+
+.form-container {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.page-back-btn {
+  height: 30px;
+  width: 30px;
+  background: #3755843e ;
+  border:2px solid #406aad5f;
+  color: #64748b;
+  font-size: 14px;
+  border-radius: 50%;
+  cursor: pointer;
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: color 0.3s ;
+  font-size: 25px;
+  text-align: center;
+}
+svg
+
+.page-back-btn:hover { color: #00C9FF; 
+border: 1px solid  ;}
+
+
+.form-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin-bottom: 6px;
+}
+
+.form-desc {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 32px;
+}
+
+/* Progress Bar */
+.progress-bar-wrap {
+  background: #1e293b;
+  border-radius: 50px;
+  height: 6px;
+  margin-bottom: 32px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00C9FF, #92FE9D);
+  border-radius: 50px;
+  transition: width 0.4s ease;
+}
+
+/* Form Card */
+.form-card {
+  background: #111827;
+  border: 1px solid #1e293b;
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 20px;
+}
+
+.form-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #00C9FF;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+/* Patient Info Inputs */
+.input-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.input-group.full { grid-template-columns: 1fr; }
+
+.input-label {
+  font-size: 13px;
+  color: #94a3b8;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.input-field {
+  width: 100%;
+  background: #0a0e1a;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #f1f5f9;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input-field:focus { border-color: #00C9FF; }
+
+select.input-field option { background: #111827; }
+
+/* Symptom Checkboxes */
+.symptoms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.symptom-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #0a0e1a;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.symptom-item:hover { border-color: #334155; }
+
+.symptom-item.checked {
+  border-color: #00C9FF55;
+  background: #00C9FF11;
+}
+
+.symptom-checkbox {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 2px solid #334155;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.symptom-item.checked .symptom-checkbox {
+  background: #00C9FF;
+  border-color: #00C9FF;
+}
+
+.symptom-check-icon { font-size: 11px; color: white; }
+
+.symptom-label {
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+/* Vitals Sliders */
+.vitals-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.vital-item label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #94a3b8;
+  margin-bottom: 8px;
+}
+
+.vital-item label span {
+  color: #00C9FF;
+  font-weight: 700;
+}
+
+.vital-slider {
+  width: 100%;
+  accent-color: #00C9FF;
+  cursor: pointer;
+}
+
+/* Submit Button */
+.submit-btn {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #00C9FF, #0077ff);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s;
+  box-shadow: 0 4px 20px rgba(0,201,255,0.3);
+  margin-top: 8px;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(0,201,255,0.5);
+}
+
+.submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---------- Page: Loading ---------- */
+.loading-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  animation: fadeIn 0.4s ease;
+}
+
+.spinner {
+  width: 56px;
+  height: 56px;
+  border: 3px solid #1e293b;
+  border-top-color: #00C9FF;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+.loading-text {
+  color: #64748b;
+  font-size: 16px;
+}
+
+/* ---------- Page: Result ---------- */
+.result-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  animation: fadeInUp 0.5s ease;
+}
+
+.result-card {
+  max-width: 560px;
+  width: 100%;
+  border-radius: 24px;
+  padding: 40px 36px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.result-card.positive {
+  background: linear-gradient(135deg, #FF416C, #FF4B2B);
+  animation: pulse-red 2.5s infinite;
+}
+
+.result-card.negative {
+  background: linear-gradient(135deg, #11998e, #38ef7d);
+  animation: pulse-green 2.5s infinite;
+}
+
+.result-card-bg {
+  position: absolute;
+  top: -40px; right: -40px;
+  font-size: 200px;
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+.result-icon { font-size: 64px; margin-bottom: 16px; }
+
+.result-status {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+}
+
+.result-message {
+  font-size: 15px;
+  color: rgba(255,255,255,0.92);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.result-tips {
+  background: rgba(255,255,255,0.18);
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.9);
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.result-patient-info {
+  background: rgba(0,0,0,0.2);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 16px;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 28px;
+  text-align: left;
+}
+
+.result-patient-info p { margin: 4px 0; }
+
+.result-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-white {
+  padding: 12px 28px;
+  background: white;
+  color: #111;
+  border: none;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-white:hover { transform: translateY(-2px); opacity: 0.9; }
+
+.btn-outline-white {
+  padding: 12px 28px;
+  background: transparent;
+  color: white;
+  border: 2px solid rgba(255,255,255,0.5);
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-outline-white:hover {
+  border-color: white;
+  transform: translateY(-2px);
+}
+
+/* ---------- Page: Roadmap ---------- */
+.roadmap-page {
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: radial-gradient(ellipse at top right, #0d1f3c 0%, #080c18 60%);
+  animation: fadeInUp 0.5s ease;
+}
+
+.roadmap-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.roadmap-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.roadmap-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: clamp(24px, 4vw, 38px);
+  font-weight: 700;
+  background: linear-gradient(90deg, #00C9FF, #92FE9D);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+}
+
+.roadmap-subtitle {
+  color: #64748b;
+  font-size: 15px;
+}
+
+/* Result Preview Buttons */
+.preview-section {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.preview-label {
+  font-size: 11px;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 14px;
+}
+
+.preview-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.preview-btn {
+  padding: 10px 22px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 13px;
+  color: white;
+  background: #1e293b;
+  transition: all 0.2s;
+}
+
+.preview-btn:hover { opacity: 0.85; }
+.preview-btn.pos { background: #FF416C; }
+.preview-btn.neg { background: #11998e; }
+.preview-btn.hide { background: #334155; }
+
+.preview-result-wrap {
+  margin-top: 20px;
+  animation: fadeInUp 0.3s ease;
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Timeline */
+.timeline { position: relative; }
+
+.timeline-line {
+  position: absolute;
+  left: 28px; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, #00C9FF, #92FE9D);
+  opacity: 0.25;
+}
+
+.timeline-row {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+  align-items: flex-start;
+}
+
+.phase-bubble {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  transition: all 0.2s;
+}
+
+.phase-bubble:hover { transform: scale(1.08); }
+
+.phase-card {
+  flex: 1;
+  background: #111827;
+  border-radius: 12px;
+  padding: 18px 22px;
+  border: 1px solid #1e293b;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.phase-card:hover { transform: translateY(-2px); }
+.phase-card.active { background: #1e293b; }
+
+.phase-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.phase-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.phase-name {
+  margin: 4px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.phase-chevron {
+  font-size: 18px;
+  transition: transform 0.2s;
+}
+
+.phase-steps {
+  margin-top: 16px;
+  animation: fadeInUp 0.25s ease;
+}
+
+.step-row {
+  display: flex;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #0f172a;
+  transition: padding-left 0.15s;
+}
+
+.step-row:last-child { border-bottom: none; }
+.step-row:hover { padding-left: 6px; }
+
+.step-num {
+  font-weight: 800;
+  min-width: 20px;
+  font-size: 13px;
+}
+
+.step-text {
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Tech Stack */
+.tech-stack {
+  margin-top: 48px;
+  background: #111827;
+  border-radius: 16px;
+  padding: 28px;
+  border: 1px solid #1e293b;
+}
+
+.tech-stack-title {
+  text-align: center;
+  font-size: 18px;
+  color: #f1f5f9;
+  margin-bottom: 24px;
+  font-weight: 700;
+}
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+}
+
+.tech-item {
+  background: #080c18;
+  border-radius: 10px;
+  padding: 14px;
+  border: 1px solid #1e293b;
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.tech-item:hover { transform: translateY(-3px); }
+
+.tech-layer {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.tech-name {
+  font-size: 12px;
+  color: #cbd5e1;
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+/* Disclaimer */
+.disclaimer {
+  text-align: center;
+  margin-top: 32px;
+  color: #334155;
+  font-size: 12px;
+}
+
+/* Nav */
+.nav-bar {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  background: #111827dd;
+  backdrop-filter: blur(12px);
+  border: 1px solid #1e293b;
+  border-radius: 50px;
+  padding: 8px 16px;
+  z-index: 100;
+}
+
+.nav-btn {
+  padding: 8px 18px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  background: transparent;
+  color: #64748b;
+  transition: all 0.2s;
+}
+
+.nav-btn:hover { color: #e2e8f0; }
+.nav-btn.active { background: #1e293b; color: #00C9FF; }
+
+/* Responsive */
+@media (max-width: 600px) {
+  .input-group { grid-template-columns: 1fr; }
+  .vitals-grid { grid-template-columns: 1fr; }
+  .symptoms-grid { grid-template-columns: 1fr 1fr; }
+  .result-card { padding: 28px 20px; }
+}
